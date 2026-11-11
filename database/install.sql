@@ -119,11 +119,11 @@ CREATE TABLE `ticket_history` (
 
 -- Utilizadores (Senhas: admin123, tecnico123, user123)
 INSERT INTO `users` (`id`, `nome`, `email`, `password_hash`, `role`, `ativo`, `criado_em`) VALUES
-(1, 'Administrador do Sistema', 'admin@helpdesk.local', '$2y$10$b/q9YgEikyZPxnNB4wVxvuPMMyHAbODmdRGAocIIOdj3xOYR7y1xC', 'admin', 1, NOW() - INTERVAL 30 DAY),
-(2, 'Técnico Diogo Silva', 'tecnico@helpdesk.local', '$2y$10$aKHTS9qCNFh.zlGBpolqwOqB0fIe.az4qOHk/emutkam6F.WEkBpa', 'tecnico', 1, NOW() - INTERVAL 25 DAY),
-(3, 'Carlos Ferreira (Suporte N2)', 'carlos@helpdesk.local', '$2y$10$aKHTS9qCNFh.zlGBpolqwOqB0fIe.az4qOHk/emutkam6F.WEkBpa', 'tecnico', 1, NOW() - INTERVAL 20 DAY),
-(4, 'João Utilizador', 'user@helpdesk.local', '$2y$10$OnqWy3tIsNFOEySC0mWBg.IBzEvqmH4YpAE3F6LvAnyZQBBfzy36G', 'user', 1, NOW() - INTERVAL 15 DAY),
-(5, 'Maria Santos', 'maria@helpdesk.local', '$2y$10$OnqWy3tIsNFOEySC0mWBg.IBzEvqmH4YpAE3F6LvAnyZQBBfzy36G', 'user', 1, NOW() - INTERVAL 10 DAY);
+(1, 'Administrador do Sistema', 'admin@helpdesk.local', '$2y$10$P8Cge114DIk/KO3PFZ/qjuAZFsKR7QbuQrmQQfd4ad6M9Sdzd9hk6', 'admin', 1, NOW() - INTERVAL 30 DAY),
+(2, 'Técnico Diogo Silva', 'tecnico@helpdesk.local', '$2y$10$VMscFQ0wxMlr1jXN7zUoi.KiTuGH0M0zHCJ838/cKQqvRDWXi8SYe', 'tecnico', 1, NOW() - INTERVAL 25 DAY),
+(3, 'Carlos Ferreira (Suporte N2)', 'carlos@helpdesk.local', '$2y$10$VMscFQ0wxMlr1jXN7zUoi.KiTuGH0M0zHCJ838/cKQqvRDWXi8SYe', 'tecnico', 1, NOW() - INTERVAL 20 DAY),
+(4, 'João Utilizador', 'user@helpdesk.local', '$2y$10$I.gnCBIICgbS7IA6v2AU9uZqtRBp7qY233333dhgc0nMD6qaiHoHW', 'user', 1, NOW() - INTERVAL 15 DAY),
+(5, 'Maria Santos', 'maria@helpdesk.local', '$2y$10$I.gnCBIICgbS7IA6v2AU9uZqtRBp7qY233333dhgc0nMD6qaiHoHW', 'user', 1, NOW() - INTERVAL 10 DAY);
 
 -- Categorias
 INSERT INTO `categories` (`id`, `nome`, `descricao`, `criado_em`) VALUES
