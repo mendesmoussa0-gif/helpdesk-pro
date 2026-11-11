@@ -24,11 +24,33 @@ if ($action) {
                 $password = $_POST['password'] ?? '';
                 if (Auth::login($email, $password)) {
                     set_flash('success', 'Bem-vindo de volta, ' . Auth::user()['nome'] . '!');
-                    redirect('index.php?page=tickets');
+                    $dest = Auth::isAdmin() ? 'index.php?page=admin-dashboard' : 'index.php?page=tickets';
+                    redirect($dest);
                 } else {
                     set_flash('danger', 'Credenciais inválidas. Por favor verifica o e-mail e a palavra-passe.');
                     redirect('index.php?page=login');
                 }
+                break;
+
+            case 'quick-login':
+                $targetRole = $_GET['role'] ?? 'admin';
+                if (Auth::quickLogin($targetRole)) {
+                    set_flash('success', 'Entraste com sucesso com privilégios de: ' . strtoupper($targetRole) . '!');
+                    $dest = ($targetRole === 'admin') ? 'index.php?page=admin-dashboard' : 'index.php?page=tickets';
+                    redirect($dest);
+                } else {
+                    set_flash('danger', 'Erro ao efetuar login rápido.');
+                    redirect('index.php?page=login');
+                }
+                break;
+
+            case 'switch-role':
+                Auth::requireAuth();
+                $toRole = $_GET['to'] ?? 'admin';
+                Auth::switchMyRole($toRole);
+                set_flash('success', 'A tua conta tem agora privilégios de: ' . strtoupper($toRole) . '!');
+                $dest = ($toRole === 'admin') ? 'index.php?page=admin-dashboard' : 'index.php?page=tickets';
+                redirect($dest);
                 break;
 
             case 'register':

@@ -28,21 +28,27 @@ require ROOT_PATH . '/app/views/layouts/navbar.php';
             <p class="text-slate-400 text-xs mt-1">Acede ao portal de suporte HelpDesk Pro</p>
         </div>
 
-        <!-- Botões de Demonstração Rápida (Excelente para recrutadores/testes) -->
-        <div class="bg-slate-900/70 p-3 rounded-xl border border-slate-700/70 mb-5 text-xs">
-            <span class="text-slate-400 font-semibold block mb-2 text-center uppercase tracking-wider text-[10px]">
-                <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Preenchimento Rápido de Demonstração:
+        <!-- Botões de Demonstração Rápida (Entrada Imediata em 1 Clique) -->
+        <div class="bg-slate-900/80 p-3.5 rounded-xl border border-indigo-500/30 mb-5 text-xs">
+            <span class="text-indigo-300 font-semibold block mb-2 text-center uppercase tracking-wider text-[10px]">
+                <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Acesso Imediato em 1 Clique (Demo):
             </span>
             <div class="grid grid-cols-3 gap-2 text-center">
-                <button type="button" onclick="fillDemo('admin@helpdesk.local', 'admin123')" class="px-2 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 font-medium transition">
-                    Admin
-                </button>
-                <button type="button" onclick="fillDemo('tecnico@helpdesk.local', 'tecnico123')" class="px-2 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-medium transition">
-                    Técnico
-                </button>
-                <button type="button" onclick="fillDemo('user@helpdesk.local', 'user123')" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-medium transition">
-                    Utilizador
-                </button>
+                <a href="<?php echo url('index.php?action=quick-login&role=admin'); ?>" class="px-2 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-shield-halved text-rose-400 text-sm"></i>
+                    <span>Admin</span>
+                </a>
+                <a href="<?php echo url('index.php?action=quick-login&role=tecnico'); ?>" class="px-2 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-wrench text-amber-400 text-sm"></i>
+                    <span>Técnico</span>
+                </a>
+                <a href="<?php echo url('index.php?action=quick-login&role=user'); ?>" class="px-2 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold transition flex flex-col items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-user text-emerald-400 text-sm"></i>
+                    <span>Utilizador</span>
+                </a>
+            </div>
+            <div class="text-[10px] text-slate-400 text-center mt-2">
+                Clica diretamente num botão acima para entrar logo com esse perfil.
             </div>
         </div>
 

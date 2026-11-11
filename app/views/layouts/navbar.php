@@ -79,6 +79,22 @@ $currentPage = $_GET['page'] ?? 'tickets';
                         </div>
                     </div>
 
+                    <!-- Botão Rápido de Mudança de Papel para Administrador -->
+                    <?php if (!Auth::isAdmin()): ?>
+                        <a href="<?php echo url('index.php?action=switch-role&to=admin'); ?>" title="Promover a minha conta a Administrador imediatamente" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-md shadow-rose-600/30 animate-pulse hover:animate-none">
+                            <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                            <span>Tornar-me Admin</span>
+                        </a>
+                    <?php else: ?>
+                        <!-- Menu Rápido de Teste de Papéis para o Admin -->
+                        <div class="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1 rounded-lg border border-slate-700 text-[10px]">
+                            <span class="text-slate-400 px-1 font-medium">Papel:</span>
+                            <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold border border-rose-500/30">Admin</span>
+                            <a href="<?php echo url('index.php?action=switch-role&to=tecnico'); ?>" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white hover:bg-slate-700 transition" title="Alternar para Técnico">Técnico</a>
+                            <a href="<?php echo url('index.php?action=switch-role&to=user'); ?>" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white hover:bg-slate-700 transition" title="Alternar para Utilizador">User</a>
+                        </div>
+                    <?php endif; ?>
+
                     <!-- Botão Logout -->
                     <a href="<?php echo url('index.php?action=logout'); ?>" title="Terminar Sessão" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition border border-transparent hover:border-rose-500/20">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>

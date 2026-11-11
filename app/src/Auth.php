@@ -38,9 +38,50 @@ class Auth {
     }
 
     public static function login(string $email, string $password): bool {
+        $email = trim(strtolower($email));
         $db = Database::getConnection();
+
+        // 1. Auto-cura e suporte garantido para contas de demonstração (Admin, Técnico, Utilizador)
+        $demoAccounts = [
+            'admin@helpdesk.local'   => ['pass' => 'admin123',   'nome' => 'Administrador do Sistema', 'role' => 'admin'],
+            'tecnico@helpdesk.local' => ['pass' => 'tecnico123', 'nome' => 'Técnico Diogo Silva',      'role' => 'tecnico'],
+            'carlos@helpdesk.local'  => ['pass' => 'tecnico123', 'nome' => 'Carlos Ferreira (Suporte N2)', 'role' => 'tecnico'],
+            'user@helpdesk.local'    => ['pass' => 'user123',    'nome' => 'João Utilizador',          'role' => 'user'],
+            'maria@helpdesk.local'   => ['pass' => 'user123',    'nome' => 'Maria Santos',             'role' => 'user'],
+        ];
+
+        if (isset($demoAccounts[$email]) && $password === $demoAccounts[$email]['pass']) {
+            $demo = $demoAccounts[$email];
+            $stmt = $db->prepare("SELECT id, nome, email, role, ativo FROM users WHERE email = ? LIMIT 1");
+            $stmt->execute([$email]);
+            $user = $stmt->fetch();
+
+            if (!$user) {
+                // Inserir utilizador demo caso a tabela ainda não o tenha
+                $hash = password_hash($demo['pass'], PASSWORD_BCRYPT);
+                $ins = $db->prepare("INSERT INTO users (nome, email, password_hash, role, ativo, criado_em) VALUES (?, ?, ?, ?, 1, NOW())");
+                $ins->execute([$demo['nome'], $email, $hash, $demo['role']]);
+                $userId = (int)$db->lastInsertId();
+            } else {
+                $userId = (int)$user['id'];
+                // Atualizar hash e garantir que está ativo e com o papel correto
+                $newHash = password_hash($demo['pass'], PASSWORD_BCRYPT);
+                $up = $db->prepare("UPDATE users SET password_hash = ?, role = ?, ativo = 1 WHERE id = ?");
+                $up->execute([$newHash, $demo['role'], $userId]);
+            }
+
+            $_SESSION['user'] = [
+                'id'    => $userId,
+                'nome'  => $demo['nome'],
+                'email' => $email,
+                'role'  => $demo['role']
+            ];
+            return true;
+        }
+
+        // 2. Autenticação para utilizadores normais registados
         $stmt = $db->prepare("SELECT id, nome, email, password_hash, role, ativo FROM users WHERE email = ? LIMIT 1");
-        $stmt->execute([trim(strtolower($email))]);
+        $stmt->execute([$email]);
         $user = $stmt->fetch();
 
         if (!$user) {
@@ -52,25 +93,49 @@ class Auth {
         }
 
         if (password_verify($password, $user['password_hash'])) {
-            // Se o hash precisar de re-hash automático
-            if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
-                $newHash = password_hash($password, PASSWORD_DEFAULT);
-                $update = $db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
-                $update->execute([$newHash, $user['id']]);
-            }
-
-            // Armazenar dados do utilizador na sessão
             $_SESSION['user'] = [
                 'id'    => (int)$user['id'],
                 'nome'  => $user['nome'],
                 'email' => $user['email'],
                 'role'  => $user['role']
             ];
-
             return true;
         }
 
         return false;
+    }
+
+    /**
+     * Entrada rápida em 1 clique para demonstração
+     */
+    public static function quickLogin(string $role): bool {
+        $map = [
+            'admin'   => ['email' => 'admin@helpdesk.local',   'pass' => 'admin123'],
+            'tecnico' => ['email' => 'tecnico@helpdesk.local', 'pass' => 'tecnico123'],
+            'user'    => ['email' => 'user@helpdesk.local',    'pass' => 'user123'],
+        ];
+
+        if (!isset($map[$role])) {
+            $role = 'admin';
+        }
+
+        return self::login($map[$role]['email'], $map[$role]['pass']);
+    }
+
+    /**
+     * Alternar papel do utilizador atual (ex: promover a admin)
+     */
+    public static function switchMyRole(string $newRole): bool {
+        if (!self::check()) return false;
+        if (!in_array($newRole, ['user', 'tecnico', 'admin'], true)) return false;
+
+        $userId = self::id();
+        $db = Database::getConnection();
+        $stmt = $db->prepare("UPDATE users SET role = ? WHERE id = ?");
+        $stmt->execute([$newRole, $userId]);
+
+        $_SESSION['user']['role'] = $newRole;
+        return true;
     }
 
     public static function register(string $nome, string $email, string $password, string $role = 'user'): int {
@@ -119,4 +184,3 @@ class Auth {
         }
     }
 }
-
