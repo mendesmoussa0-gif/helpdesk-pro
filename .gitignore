@@ -1,0 +1,27 @@
+# Ficheiros do Sistema Operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+scripts/reports/*.csv
+
+# Uploads dos utilizadores (manter apenas o .gitkeep)
+app/public/uploads/*
+!app/public/uploads/.gitkeep
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs e Ficheiros Temporários
+*.log
+tmp/
