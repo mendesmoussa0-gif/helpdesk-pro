@@ -3,8 +3,8 @@
 -- Importa a base de dados completa de uma só vez no phpMyAdmin ou MySQL
 -- =====================================================================
 
-CREATE DATABASE IF NOT EXISTS `helpdesk_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `helpdesk_db`;
+CREATE DATABASE IF NOT EXISTS `helpdesk_db_atual` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `helpdesk_db_atual`;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS `ticket_history`;

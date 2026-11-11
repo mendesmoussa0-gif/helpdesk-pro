@@ -1,9 +1,21 @@
 <?php
-// Proteção contra acesso direto ao ficheiro da view sem passar pelo router
+// Inicialização de ambiente caso o ficheiro seja acedido diretamente
 if (!defined('ROOT_PATH')) {
     require_once dirname(__DIR__, 2) . '/config/config.php';
-    redirect('index.php?page=tickets');
-    exit;
+    require_once dirname(__DIR__, 2) . '/src/Database.php';
+    require_once dirname(__DIR__, 2) . '/src/Auth.php';
+    require_once dirname(__DIR__, 2) . '/src/UserService.php';
+    require_once dirname(__DIR__, 2) . '/src/CategoryService.php';
+    require_once dirname(__DIR__, 2) . '/src/TicketService.php';
+    Auth::requireAuth();
+    $filters = [
+        'estado'      => $_GET['estado'] ?? '',
+        'prioridade'  => $_GET['prioridade'] ?? '',
+        'category_id' => $_GET['category_id'] ?? '',
+        'atribuido_a' => $_GET['atribuido_a'] ?? '',
+        'search'      => $_GET['search'] ?? '',
+    ];
+    $tickets = TicketService::all($filters, Auth::id(), Auth::role());
 }
 
 $pageTitle = "Lista de Tickets";

@@ -25,3 +25,4 @@ app/public/uploads/*
 # Logs e Ficheiros Temporários
 *.log
 tmp/
+

@@ -1,9 +1,15 @@
 <?php
-// Proteção contra acesso direto ao ficheiro da view sem passar pelo router
+// Inicialização de ambiente caso o ficheiro seja acedido diretamente
 if (!defined('ROOT_PATH')) {
     require_once dirname(__DIR__, 2) . '/config/config.php';
-    redirect('index.php?page=login');
-    exit;
+    require_once dirname(__DIR__, 2) . '/src/Database.php';
+    require_once dirname(__DIR__, 2) . '/src/Auth.php';
+    require_once dirname(__DIR__, 2) . '/src/UserService.php';
+    require_once dirname(__DIR__, 2) . '/src/CategoryService.php';
+    require_once dirname(__DIR__, 2) . '/src/TicketService.php';
+    if (Auth::check()) {
+        redirect('index.php?page=tickets');
+    }
 }
 
 $pageTitle = "Iniciar Sessão";
@@ -40,7 +46,7 @@ require ROOT_PATH . '/app/views/layouts/navbar.php';
             </div>
         </div>
 
-        <form method="POST" action="index.php?action=login" class="space-y-4">
+        <form method="POST" action="<?php echo url('index.php?action=login'); ?>" class="space-y-4">
             <div>
                 <label for="email" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1.5">
                     Endereço de E-mail
@@ -75,7 +81,7 @@ require ROOT_PATH . '/app/views/layouts/navbar.php';
 
         <p class="text-center text-xs text-slate-400 mt-6">
             Ainda não tens conta? 
-            <a href="index.php?page=register" class="text-indigo-400 hover:text-indigo-300 font-medium">Registar agora</a>
+            <a href="<?php echo url('index.php?page=register'); ?>" class="text-indigo-400 hover:text-indigo-300 font-medium">Registar agora</a>
         </p>
     </div>
 </main>
@@ -88,4 +94,3 @@ function fillDemo(email, pass) {
 </script>
 
 <?php require ROOT_PATH . '/app/views/layouts/footer.php'; ?>
-

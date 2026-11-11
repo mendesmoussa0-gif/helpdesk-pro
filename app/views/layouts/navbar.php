@@ -12,7 +12,7 @@ $currentPage = $_GET['page'] ?? 'tickets';
             
             <!-- Logótipo e Marca -->
             <div class="flex items-center gap-8">
-                <a href="index.php" class="flex items-center gap-3 group">
+                <a href="<?php echo url('index.php'); ?>" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30 group-hover:scale-105 transition">
                         <i class="fa-solid fa-headset text-lg"></i>
                     </div>
@@ -30,24 +30,24 @@ $currentPage = $_GET['page'] ?? 'tickets';
                 <?php if (Auth::check()): ?>
                     <nav class="hidden md:flex items-center space-x-1">
                         <!-- Tickets -->
-                        <a href="index.php?page=tickets" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'tickets' || $currentPage === 'ticket-show') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
+                        <a href="<?php echo url('index.php?page=tickets'); ?>" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'tickets' || $currentPage === 'ticket-show') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
                             <i class="fa-solid fa-ticket-simple mr-1.5"></i> Tickets
                         </a>
 
                         <!-- Abrir Ticket (User/Admin/Tecnico) -->
-                        <a href="index.php?page=ticket-create" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'ticket-create') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
+                        <a href="<?php echo url('index.php?page=ticket-create'); ?>" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'ticket-create') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
                             <i class="fa-solid fa-circle-plus mr-1.5"></i> Abrir Ticket
                         </a>
 
                         <!-- Painel Admin & Categorias (Apenas Admin) -->
                         <?php if (Auth::isAdmin()): ?>
-                            <a href="index.php?page=admin-dashboard" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'admin-dashboard') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
+                            <a href="<?php echo url('index.php?page=admin-dashboard'); ?>" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'admin-dashboard') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
                                 <i class="fa-solid fa-chart-pie mr-1.5"></i> Métricas
                             </a>
-                            <a href="index.php?page=admin-users" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'admin-users') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
+                            <a href="<?php echo url('index.php?page=admin-users'); ?>" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'admin-users') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
                                 <i class="fa-solid fa-users-gear mr-1.5"></i> Utilizadores
                             </a>
-                            <a href="index.php?page=admin-categories" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'admin-categories') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
+                            <a href="<?php echo url('index.php?page=admin-categories'); ?>" class="px-3 py-2 rounded-lg text-sm font-medium transition <?php echo ($currentPage === 'admin-categories') ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'; ?>">
                                 <i class="fa-solid fa-tags mr-1.5"></i> Categorias
                             </a>
                         <?php endif; ?>
@@ -58,7 +58,6 @@ $currentPage = $_GET['page'] ?? 'tickets';
             <!-- Direita: Perfil do Utilizador ou Botões de Autenticação -->
             <div class="flex items-center gap-3">
                 <?php if (Auth::check()): ?>
-                    <!-- Badge de Papel -->
                     <?php
                         $roleBadge = [
                             'admin'   => ['bg' => 'bg-rose-500/15 border-rose-500/30 text-rose-400', 'label' => 'Administrador', 'icon' => 'fa-shield-halved'],
@@ -81,14 +80,14 @@ $currentPage = $_GET['page'] ?? 'tickets';
                     </div>
 
                     <!-- Botão Logout -->
-                    <a href="index.php?action=logout" title="Terminar Sessão" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition border border-transparent hover:border-rose-500/20">
+                    <a href="<?php echo url('index.php?action=logout'); ?>" title="Terminar Sessão" class="p-2 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition border border-transparent hover:border-rose-500/20">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     </a>
                 <?php else: ?>
-                    <a href="index.php?page=login" class="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg transition">
+                    <a href="<?php echo url('index.php?page=login'); ?>" class="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg transition">
                         Entrar
                     </a>
-                    <a href="index.php?page=register" class="text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-lg transition shadow-md shadow-indigo-600/30">
+                    <a href="<?php echo url('index.php?page=register'); ?>" class="text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-1.5 rounded-lg transition shadow-md shadow-indigo-600/30">
                         Registar
                     </a>
                 <?php endif; ?>
@@ -121,4 +120,3 @@ $currentPage = $_GET['page'] ?? 'tickets';
         </div>
     </div>
 <?php endif; ?>
-

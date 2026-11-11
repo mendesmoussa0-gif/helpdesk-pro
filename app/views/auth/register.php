@@ -1,9 +1,15 @@
 <?php
-// Proteção contra acesso direto ao ficheiro da view sem passar pelo router
+// Inicialização de ambiente caso o ficheiro seja acedido diretamente
 if (!defined('ROOT_PATH')) {
     require_once dirname(__DIR__, 2) . '/config/config.php';
-    redirect('index.php?page=register');
-    exit;
+    require_once dirname(__DIR__, 2) . '/src/Database.php';
+    require_once dirname(__DIR__, 2) . '/src/Auth.php';
+    require_once dirname(__DIR__, 2) . '/src/UserService.php';
+    require_once dirname(__DIR__, 2) . '/src/CategoryService.php';
+    require_once dirname(__DIR__, 2) . '/src/TicketService.php';
+    if (Auth::check()) {
+        redirect('index.php?page=tickets');
+    }
 }
 
 $pageTitle = "Criar Conta";
@@ -22,7 +28,7 @@ require ROOT_PATH . '/app/views/layouts/navbar.php';
             <p class="text-slate-400 text-xs mt-1">Registo de colaborador para abertura e acompanhamento de tickets</p>
         </div>
 
-        <form method="POST" action="index.php?action=register" class="space-y-4">
+        <form method="POST" action="<?php echo url('index.php?action=register'); ?>" class="space-y-4">
             <div>
                 <label for="nome" class="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1.5">
                     Nome Completo
@@ -70,10 +76,9 @@ require ROOT_PATH . '/app/views/layouts/navbar.php';
 
         <p class="text-center text-xs text-slate-400 mt-6">
             Já tens conta criada? 
-            <a href="index.php?page=login" class="text-indigo-400 hover:text-indigo-300 font-medium">Iniciar sessão</a>
+            <a href="<?php echo url('index.php?page=login'); ?>" class="text-indigo-400 hover:text-indigo-300 font-medium">Iniciar sessão</a>
         </p>
     </div>
 </main>
 
 <?php require ROOT_PATH . '/app/views/layouts/footer.php'; ?>
-

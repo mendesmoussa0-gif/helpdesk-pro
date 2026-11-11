@@ -1,9 +1,13 @@
 <?php
-// Proteção contra acesso direto ao ficheiro da view sem passar pelo router
+// Inicialização de ambiente caso o ficheiro seja acedido diretamente
 if (!defined('ROOT_PATH')) {
     require_once dirname(__DIR__, 2) . '/config/config.php';
-    redirect('index.php?page=admin-users');
-    exit;
+    require_once dirname(__DIR__, 2) . '/src/Database.php';
+    require_once dirname(__DIR__, 2) . '/src/Auth.php';
+    require_once dirname(__DIR__, 2) . '/src/UserService.php';
+    require_once dirname(__DIR__, 2) . '/src/CategoryService.php';
+    require_once dirname(__DIR__, 2) . '/src/TicketService.php';
+    Auth::requireRole('admin');
 }
 
 $pageTitle = "Gestão de Utilizadores & Papéis";

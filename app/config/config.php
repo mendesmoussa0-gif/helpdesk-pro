@@ -10,17 +10,19 @@ if (session_status() === PHP_SESSION_NONE) {
 // Detetar dinamicamente o Base URL para suportar XAMPP, subpastas ou VirtualHost
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['SERVER_PORT'] ?? 80) == 443) ? "https://" : "http://";
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$scriptDir = dirname($_SERVER['SCRIPT_NAME'] ?? '');
+$scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
 
-// Ajustar o caminho base da aplicação
-if (strpos($scriptDir, '/app/public') !== false) {
-    $baseUrl = $protocol . $host . rtrim(str_replace('/app/public', '', $scriptDir), '/');
+// Extrair subpasta base mesmo se chamado dentro de /app/views/... ou /app/public/...
+if (strpos($scriptName, '/app/') !== false) {
+    $subDir = explode('/app/', $scriptName)[0];
 } else {
-    $baseUrl = $protocol . $host . rtrim($scriptDir, '/');
+    $subDir = rtrim(dirname($scriptName), '/\\');
 }
 
+$baseUrl = $protocol . $host . ($subDir ? '/' . ltrim($subDir, '/') : '');
+
 define('APP_NAME', 'HelpDesk Pro');
-define('BASE_URL', $baseUrl);
+define('BASE_URL', rtrim($baseUrl, '/'));
 define('ROOT_PATH', dirname(__DIR__, 2));
 define('APP_PATH', dirname(__DIR__));
 define('UPLOAD_DIR', ROOT_PATH . '/app/public/uploads');
@@ -28,6 +30,11 @@ define('UPLOAD_DIR', ROOT_PATH . '/app/public/uploads');
 // Assegurar que a pasta de uploads existe
 if (!is_dir(UPLOAD_DIR)) {
     @mkdir(UPLOAD_DIR, 0777, true);
+}
+
+// Helper para construir URLs absolutas para a raiz do projeto
+function url($path = '') {
+    return BASE_URL . '/' . ltrim($path, '/');
 }
 
 // Helpers de Sessão e Mensagens Flash
@@ -46,8 +53,11 @@ function get_flash() {
 
 // Helper para redirecionar de forma consistente
 function redirect($path) {
-    $url = (strpos($path, 'http') === 0) ? $path : BASE_URL . '/' . ltrim($path, '/');
-    header("Location: {$url}");
+    if (strpos($path, 'http') === 0) {
+        header("Location: {$path}");
+    } else {
+        header("Location: " . url($path));
+    }
     exit;
 }
 
@@ -74,4 +84,3 @@ function time_ago($datetime) {
     if ($diff < 604800) return "há " . floor($diff / 86400) . " dias";
     return date('d/m/Y', $time);
 }
-
