@@ -21,7 +21,7 @@ $categories = CategoryService::all();
     
     <div class="mb-6 flex items-center justify-between">
         <div>
-            <a href="index.php?page=tickets" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-400 transition mb-2">
+            <a href="<?php echo url('index.php?page=tickets'); ?>" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-400 transition mb-2">
                 <i class="fa-solid fa-arrow-left"></i> Voltar à lista de tickets
             </a>
             <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
@@ -33,7 +33,7 @@ $categories = CategoryService::all();
     </div>
 
     <div class="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
-        <form method="POST" action="index.php?action=ticket-create" enctype="multipart/form-data" class="space-y-6">
+        <form method="POST" action="<?php echo url('index.php?action=ticket-create'); ?>" enctype="multipart/form-data" class="space-y-6">
             
             <!-- Título do Pedido -->
             <div>
@@ -47,9 +47,16 @@ $categories = CategoryService::all();
             <!-- Categoria e Prioridade em 2 Colunas -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label for="category_id" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                        Categoria do Pedido <span class="text-rose-400">*</span>
-                    </label>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="category_id" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                            Categoria do Pedido <span class="text-rose-400">*</span>
+                        </label>
+                        <?php if (Auth::isAdmin()): ?>
+                            <a href="<?php echo url('index.php?page=admin-categories'); ?>" class="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium">
+                                + Gerir Categorias
+                            </a>
+                        <?php endif; ?>
+                    </div>
                     <select id="category_id" name="category_id" required
                         class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition">
                         <option value="">Selecione uma categoria...</option>
@@ -100,7 +107,7 @@ $categories = CategoryService::all();
 
             <!-- Botões de Ação -->
             <div class="pt-4 border-t border-slate-700/60 flex items-center justify-end gap-3">
-                <a href="index.php?page=tickets" class="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-700 text-sm font-medium transition">
+                <a href="<?php echo url('index.php?page=tickets'); ?>" class="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-700 text-sm font-medium transition">
                     Cancelar
                 </a>
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/30 flex items-center gap-2">
@@ -114,4 +121,3 @@ $categories = CategoryService::all();
 </main>
 
 <?php require ROOT_PATH . '/app/views/layouts/footer.php'; ?>
-

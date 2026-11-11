@@ -6,9 +6,13 @@
 
 require_once __DIR__ . '/app/config/config.php';
 require_once __DIR__ . '/app/src/Database.php';
+require_once __DIR__ . '/app/src/CategoryService.php';
 
 try {
     $db = Database::getConnection();
+
+    // Garantir que as categorias padrão existem
+    CategoryService::seedDefaults();
 
     $accounts = [
         'admin@helpdesk.local'   => password_hash('admin123', PASSWORD_BCRYPT),
@@ -43,3 +47,4 @@ try {
     echo "<p>" . htmlspecialchars($e->getMessage()) . "</p>";
     echo "<p><a href='setup.php'>Ir para o Assistente de Instalação (setup.php)</a></p>";
 }
+
