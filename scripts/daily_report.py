@@ -24,7 +24,7 @@ DB_CONFIG = {
     'port': int(os.getenv('DB_PORT', 3306)),
     'user': os.getenv('DB_USER', 'root'),
     'password': os.getenv('DB_PASS', ''),
-    'database': os.getenv('DB_NAME', 'helpdesk_db_atual'),
+    'database': os.getenv('DB_NAME', 'helpdesk_db'),
     'charset': 'utf8mb4',
     'cursorclass': pymysql.cursors.DictCursor
 }

@@ -51,7 +51,7 @@ $statusBadges = [
     <!-- Topo / Migalhas de Pão -->
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <a href="index.php?page=tickets" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-400 transition mb-2">
+            <a href="<?php echo url('index.php?page=tickets'); ?>" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-400 transition mb-2">
                 <i class="fa-solid fa-arrow-left"></i> Voltar à lista de tickets
             </a>
             <div class="flex flex-wrap items-center gap-3">
@@ -126,7 +126,7 @@ $statusBadges = [
                         </h4>
                         <div class="flex flex-wrap gap-2">
                             <?php foreach ($attachments as $att): ?>
-                                <a href="uploads/<?php echo e($att['caminho_ficheiro']); ?>" target="_blank" download class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-700/80 border border-slate-700 text-xs text-slate-200 transition group">
+                                <a href="<?php echo url('index.php?action=download-attachment&id=' . $att['id']); ?>" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-700/80 border border-slate-700 text-xs text-slate-200 transition group">
                                     <i class="fa-regular fa-file text-indigo-400 group-hover:scale-110 transition"></i>
                                     <span class="font-medium max-w-[200px] truncate"><?php echo e($att['nome_original']); ?></span>
                                     <span class="text-[10px] text-slate-500">(<?php echo round($att['tamanho_bytes'] / 1024, 1); ?> KB)</span>
@@ -191,7 +191,7 @@ $statusBadges = [
                 <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3 flex items-center gap-2">
                     <i class="fa-solid fa-reply text-indigo-400"></i> Adicionar Comentário
                 </h4>
-                <form method="POST" action="index.php?action=comment-create" class="space-y-3">
+                <form method="POST" action="<?php echo url('index.php?action=comment-create'); ?>" class="space-y-3">
                     <input type="hidden" name="ticket_id" value="<?php echo $ticket['id']; ?>">
 
                     <textarea name="texto" rows="3" required placeholder="Escreve uma resposta ou atualização..."
@@ -267,7 +267,7 @@ $statusBadges = [
                     </h3>
 
                     <!-- Alterar Estado -->
-                    <form method="POST" action="index.php?action=ticket-status">
+                    <form method="POST" action="<?php echo url('index.php?action=ticket-status'); ?>">
                         <input type="hidden" name="ticket_id" value="<?php echo $ticket['id']; ?>">
                         <label class="block text-xs font-semibold text-slate-300 mb-1.5">Alterar Estado do Ticket:</label>
                         <div class="flex gap-2">
@@ -285,7 +285,7 @@ $statusBadges = [
                     </form>
 
                     <!-- Atribuir Técnico -->
-                    <form method="POST" action="index.php?action=ticket-assign">
+                    <form method="POST" action="<?php echo url('index.php?action=ticket-assign'); ?>">
                         <input type="hidden" name="ticket_id" value="<?php echo $ticket['id']; ?>">
                         <label class="block text-xs font-semibold text-slate-300 mb-1.5">Atribuir a um Técnico:</label>
                         <div class="flex gap-2">

@@ -81,7 +81,7 @@ $users = UserService::all();
                                 <?php echo format_date($u['criado_em'], false); ?>
                             </td>
                             <td class="py-3.5 px-4 text-right">
-                                <form method="POST" action="index.php?action=admin-user-role" class="inline-flex items-center gap-1.5">
+                                <form method="POST" action="<?php echo url('index.php?action=admin-user-role'); ?>" class="inline-flex items-center gap-1.5">
                                     <input type="hidden" name="user_id" value="<?php echo $u['id']; ?>">
                                     <select name="role" class="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs focus:outline-none focus:border-indigo-500">
                                         <option value="user" <?php echo ($u['role'] === 'user') ? 'selected' : ''; ?>>User</option>

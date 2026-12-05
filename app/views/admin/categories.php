@@ -39,7 +39,7 @@ $categories = CategoryService::all();
                 <i class="fa-solid fa-plus-circle text-indigo-400"></i> Adicionar Categoria
             </h3>
 
-            <form method="POST" action="index.php?action=admin-category-create" class="space-y-4">
+            <form method="POST" action="<?php echo url('index.php?action=admin-category-create'); ?>" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
                         Nome da Categoria <span class="text-rose-400">*</span>
@@ -88,7 +88,7 @@ $categories = CategoryService::all();
                                     <?php echo e($cat['descricao'] ?: '-'); ?>
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
-                                    <form method="POST" action="index.php?action=admin-category-delete" onsubmit="return confirm('Tens a certeza que desejas eliminar esta categoria?');" class="inline">
+                                    <form method="POST" action="<?php echo url('index.php?action=admin-category-delete'); ?>" onsubmit="return confirm('Tens a certeza que desejas eliminar esta categoria?');" class="inline">
                                         <input type="hidden" name="category_id" value="<?php echo $cat['id']; ?>">
                                         <button type="submit" class="p-1.5 px-2.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs transition">
                                             <i class="fa-solid fa-trash-can mr-1"></i> Eliminar

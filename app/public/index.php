@@ -136,6 +136,38 @@ if ($action) {
                 redirect('index.php?page=admin-categories');
                 break;
 
+            case 'download-attachment':
+                Auth::requireAuth();
+                $attId = (int)($_GET['id'] ?? 0);
+                $db = Database::getConnection();
+                $stmt = $db->prepare("SELECT a.*, t.criado_por FROM attachments a INNER JOIN tickets t ON t.id = a.ticket_id WHERE a.id = ?");
+                $stmt->execute([$attId]);
+                $att = $stmt->fetch();
+                if (!$att) {
+                    set_flash('danger', 'Anexo não encontrado.');
+                    redirect('index.php?page=tickets');
+                }
+                // Validação de privacidade para utilizadores normais
+                if (Auth::isUser() && $att['criado_por'] != Auth::id()) {
+                    http_response_code(403);
+                    require ROOT_PATH . '/app/views/errors/403.php';
+                    exit;
+                }
+                $filepath = UPLOAD_DIR . '/' . basename($att['caminho_ficheiro']);
+                if (!file_exists($filepath)) {
+                    set_flash('danger', 'O ficheiro físico não foi encontrado no servidor.');
+                    redirect('index.php?page=ticket-show&id=' . $att['ticket_id']);
+                }
+                header('Content-Description: File Transfer');
+                header('Content-Type: application/octet-stream');
+                header('Content-Disposition: attachment; filename="' . rawurlencode($att['nome_original']) . '"');
+                header('Expires: 0');
+                header('Cache-Control: must-revalidate');
+                header('Pragma: public');
+                header('Content-Length: ' . filesize($filepath));
+                readfile($filepath);
+                exit;
+
             default:
                 redirect('index.php');
                 break;

@@ -43,7 +43,7 @@ $technicians = UserService::getTechnicians();
             </p>
         </div>
 
-        <a href="index.php?page=ticket-create" class="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-xl transition shadow-lg shadow-indigo-600/30 self-start md:self-auto">
+        <a href="<?php echo url('index.php?page=ticket-create'); ?>" class="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium rounded-xl transition shadow-lg shadow-indigo-600/30 self-start md:self-auto">
             <i class="fa-solid fa-plus"></i>
             <span>Abrir Novo Ticket</span>
         </a>
@@ -51,7 +51,7 @@ $technicians = UserService::getTechnicians();
 
     <!-- Barra de Filtros e Pesquisa -->
     <div class="bg-slate-800/80 backdrop-blur rounded-2xl border border-slate-700/80 p-4 mb-6 shadow-xl">
-        <form method="GET" action="index.php" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <form method="GET" action="<?php echo url('index.php'); ?>" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <input type="hidden" name="page" value="tickets">
 
             <!-- Pesquisa de Texto -->
@@ -105,7 +105,7 @@ $technicians = UserService::getTechnicians();
                     <i class="fa-solid fa-filter"></i>
                     <span>Filtrar</span>
                 </button>
-                <a href="index.php?page=tickets" title="Limpar Filtros" class="p-2 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-xl text-xs transition">
+                <a href="<?php echo url('index.php?page=tickets'); ?>" title="Limpar Filtros" class="p-2 bg-slate-700 hover:bg-slate-600 text-slate-300 rounded-xl text-xs transition">
                     <i class="fa-solid fa-rotate-right"></i>
                 </a>
             </div>
@@ -121,7 +121,7 @@ $technicians = UserService::getTechnicians();
                 </div>
                 <h3 class="text-base font-semibold text-white">Nenhum ticket encontrado</h3>
                 <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Não existem registos correspondentes aos filtros selecionados.</p>
-                <a href="index.php?page=ticket-create" class="inline-block mt-4 text-xs font-medium text-indigo-400 hover:text-indigo-300">
+                <a href="<?php echo url('index.php?page=ticket-create'); ?>" class="inline-block mt-4 text-xs font-medium text-indigo-400 hover:text-indigo-300">
                     + Abrir um novo ticket
                 </a>
             </div>
@@ -179,7 +179,7 @@ $technicians = UserService::getTechnicians();
 
                                 <!-- Título & Categoria -->
                                 <td class="py-3.5 px-4 max-w-xs">
-                                    <a href="index.php?page=ticket-show&id=<?php echo $t['id']; ?>" class="font-medium text-white hover:text-indigo-400 transition block truncate">
+                                    <a href="<?php echo url('index.php?page=ticket-show&id=' . $t['id']); ?>" class="font-medium text-white hover:text-indigo-400 transition block truncate">
                                         <?php echo e($t['titulo']); ?>
                                     </a>
                                     <span class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
@@ -240,7 +240,7 @@ $technicians = UserService::getTechnicians();
 
                                 <!-- Ação Detalhe -->
                                 <td class="py-3.5 px-4 text-right">
-                                    <a href="index.php?page=ticket-show&id=<?php echo $t['id']; ?>" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-700/80 hover:bg-indigo-600 hover:text-white text-slate-300 transition text-[11px] font-medium">
+                                    <a href="<?php echo url('index.php?page=ticket-show&id=' . $t['id']); ?>" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-700/80 hover:bg-indigo-600 hover:text-white text-slate-300 transition text-[11px] font-medium">
                                         <span>Ver</span>
                                         <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                     </a>
